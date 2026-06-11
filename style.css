@@ -1,0 +1,201 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+header{
+    width: 100%;
+    height: 90px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+header .logo img{
+    height: 60px;
+}
+
+nav a{
+    text-decoration: none;
+    color: #000;
+    margin-left: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: red;
+}
+
+.hero{
+    width: 100%;
+    height: 100vh;
+    background-image: url(""); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding-top: 90px; 
+    position: relative;
+}
+
+.hero .overlay{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+}
+
+.hero .conteudo{
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1{
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    text-transform: uppercase;
+}
+
+.hero .botao{
+    padding: 12px 30px;
+    font-size: 1rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.hero .botao:hover{
+    background: #fff;
+    color: #000;
+}
+
+
+.conteudo-artigo{
+    max-width: 1000px;
+    margin: 120px auto 50px;
+    padding: 0 20px;
+}
+
+
+.artigo{
+    margin-bottom: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.artigo.active{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.artigo .texto{
+    flex: 1 1 600px;
+}
+
+.artigo .texto h2{
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.artigo .texto p{
+    font-size: 1rem;
+    line-height: 1.7rem;
+    margin-bottom: 15px;
+}
+
+.artigo .imagem-lado{
+    flex: 0 0 300px;
+    max-width: 300px;
+}
+
+.artigo .imagem-lado img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+
+.galeria{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.galeria.active{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.galeria img{
+    width: 300px;
+    border-radius: 5px;
+}
+
+
+.scroll-reveal{
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.scroll-reveal.active{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px){
+    header{
+        padding: 0 20px;
+    }
+
+    .hero h1{
+        font-size: 1.8rem;
+    }
+
+    .botao{
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .artigo{
+        flex-direction: column;
+    }
+
+    .artigo .imagem-lado{
+        max-width: 100%;
+    }
+
+    .galeria img{
+        width: 100%;
+    }
+}
